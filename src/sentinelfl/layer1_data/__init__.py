@@ -1,0 +1,66 @@
+"""Layer 1: Data ingestion, schema, leak-free preprocessing, non-IID partitioning, and epoch streams."""
+
+from sentinelfl.layer1_data.epoch_stream import (
+    ATTACK_FAMILIES,
+    HOLDOUT_ATTACK_CLASSES,
+    SCENARIO_NAMES,
+    EpochScenario,
+    OrgEpoch,
+    SynchronizedEpoch,
+    build_epoch_stream,
+)
+from sentinelfl.layer1_data.non_iid_partitioner import (
+    BENIGN_LABEL,
+    DEFAULT_PARTITION_ARTIFACT,
+    DEFAULT_SAMPLE_CSV_GZ,
+    DEFAULT_SAMPLE_PARQUET,
+    ORG_DETECTORS,
+    ORG_IDS,
+    PartitionedDataset,
+    load_sample_dataset,
+    partition_benign_non_iid,
+    resolve_sample_path,
+    verify_disjointness,
+)
+from sentinelfl.layer1_data.preprocessing import FeaturePreprocessor, clean_features
+from sentinelfl.layer1_data.schema import (
+    FEATURE_GROUPS,
+    FEATURE_TO_GROUP,
+    GROUP_INDICES,
+    GROUP_NAMES,
+    LABEL_COLUMN,
+    LOG1P_FEATURES,
+    RAW_FEATURE_NAMES,
+    validate_feature_groups,
+)
+
+__all__ = [
+    "ATTACK_FAMILIES",
+    "BENIGN_LABEL",
+    "DEFAULT_PARTITION_ARTIFACT",
+    "DEFAULT_SAMPLE_CSV_GZ",
+    "DEFAULT_SAMPLE_PARQUET",
+    "FEATURE_GROUPS",
+    "FEATURE_TO_GROUP",
+    "GROUP_INDICES",
+    "GROUP_NAMES",
+    "HOLDOUT_ATTACK_CLASSES",
+    "LABEL_COLUMN",
+    "LOG1P_FEATURES",
+    "ORG_DETECTORS",
+    "ORG_IDS",
+    "RAW_FEATURE_NAMES",
+    "SCENARIO_NAMES",
+    "EpochScenario",
+    "FeaturePreprocessor",
+    "OrgEpoch",
+    "PartitionedDataset",
+    "SynchronizedEpoch",
+    "build_epoch_stream",
+    "clean_features",
+    "load_sample_dataset",
+    "partition_benign_non_iid",
+    "resolve_sample_path",
+    "validate_feature_groups",
+    "verify_disjointness",
+]

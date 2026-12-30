@@ -1,0 +1,51 @@
+"""Layer 6: Tier 1 & Tier 2 evaluation metrics, benchmark suite, and systematic ablations."""
+
+from sentinelfl.layer6_evaluation.ablations import (
+    DEFAULT_ABLATION_EPSILONS,
+    DEFAULT_ABLATION_SEEDS,
+    DEFAULT_CONTAMINATION_RATES,
+    DEFAULT_K_VALUES,
+    DEFAULT_TAU_VALUES,
+    DETECTOR_HETEROGENEITY_CONFIGS,
+    FULL_4MODEL_DETECTORS,
+    inject_train_contamination,
+    run_all_ablations,
+    run_clique_tau_ablation,
+    run_contamination_ablation,
+    run_detector_heterogeneity_ablation,
+    run_epsilon_sweep_ablation,
+)
+from sentinelfl.layer6_evaluation.metrics import (
+    PrecomputedEpoch,
+    PrecomputedOrgEpoch,
+    build_benign_val_epochs,
+    compute_tier1_metrics,
+    evaluate_single_run,
+    fit_org_models,
+    precompute_stream,
+    run_benchmark_suite,
+)
+
+__all__ = [
+    "DEFAULT_ABLATION_EPSILONS",
+    "DEFAULT_ABLATION_SEEDS",
+    "DEFAULT_CONTAMINATION_RATES",
+    "DEFAULT_K_VALUES",
+    "DEFAULT_TAU_VALUES",
+    "DETECTOR_HETEROGENEITY_CONFIGS",
+    "FULL_4MODEL_DETECTORS",
+    "PrecomputedEpoch",
+    "PrecomputedOrgEpoch",
+    "build_benign_val_epochs",
+    "compute_tier1_metrics",
+    "evaluate_single_run",
+    "fit_org_models",
+    "inject_train_contamination",
+    "precompute_stream",
+    "run_all_ablations",
+    "run_benchmark_suite",
+    "run_clique_tau_ablation",
+    "run_contamination_ablation",
+    "run_detector_heterogeneity_ablation",
+    "run_epsilon_sweep_ablation",
+]

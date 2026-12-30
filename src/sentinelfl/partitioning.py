@@ -1,0 +1,50 @@
+"""Backward-compatible facade for Layer 1 non-IID partitioning and epoch streams."""
+
+from sentinelfl.layer1_data.epoch_stream import (
+    ATTACK_FAMILIES,
+    HOLDOUT_ATTACK_CLASSES,
+    SCENARIO_NAMES,
+    EpochScenario,
+    OrgEpoch,
+    SynchronizedEpoch,
+    _DisjointPoolCursor,
+    _make_org_epoch,
+    build_epoch_stream,
+)
+from sentinelfl.layer1_data.non_iid_partitioner import (
+    BENIGN_LABEL,
+    DEFAULT_PARTITION_ARTIFACT,
+    DEFAULT_SAMPLE_CSV_GZ,
+    DEFAULT_SAMPLE_PARQUET,
+    ORG_DETECTORS,
+    ORG_IDS,
+    PartitionedDataset,
+    _compute_org_profiles,
+    _load_partition_artifact,
+    _save_partition_artifact,
+    load_sample_dataset,
+    partition_benign_non_iid,
+    resolve_sample_path,
+    verify_disjointness,
+)
+
+__all__ = [
+    "ATTACK_FAMILIES",
+    "BENIGN_LABEL",
+    "DEFAULT_PARTITION_ARTIFACT",
+    "DEFAULT_SAMPLE_CSV_GZ",
+    "DEFAULT_SAMPLE_PARQUET",
+    "HOLDOUT_ATTACK_CLASSES",
+    "ORG_DETECTORS",
+    "ORG_IDS",
+    "SCENARIO_NAMES",
+    "EpochScenario",
+    "OrgEpoch",
+    "PartitionedDataset",
+    "SynchronizedEpoch",
+    "build_epoch_stream",
+    "load_sample_dataset",
+    "partition_benign_non_iid",
+    "resolve_sample_path",
+    "verify_disjointness",
+]

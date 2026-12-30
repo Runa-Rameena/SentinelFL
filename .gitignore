@@ -1,0 +1,29 @@
+# Raw dataset & large archives
+CIC_IOT_Dataset2023/
+*.zip
+*.tar.gz
+
+# Generated data files (keep data/dataset_audit.json)
+*.csv.gz
+*.npz
+data/ciciot2023_sample.csv.gz
+data/ciciot2023_partitions.npz
+
+# UI pages (explicitly excluded)
+src/sentinelfl/web/
+app.py
+
+# Python & test caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Logs & temporary files
+*.log
+*.tmp
+*.bak
+.DS_Store
+Thumbs.db
