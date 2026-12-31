@@ -31,11 +31,15 @@ from sentinelfl.layer7_network.org_node_service import (  # noqa: E402
 )
 
 
-def build_node_specs(detector_map: dict[str, str] | None = None) -> list[tuple[str, int, str]]:
+def build_node_specs(
+    detector_map: dict[str, str] | None = None,
+    coordinator_port: int | None = None,
+) -> list[tuple[str, int, str]]:
     """Build (role, port, human_label) specs using the configured 4-model detector mix."""
     resolved = get_org_detector_map(detector_map)
+    coord_p = COORDINATOR_PORT if coordinator_port is None else int(coordinator_port)
     specs: list[tuple[str, int, str]] = [
-        ("coordinator", COORDINATOR_PORT, "Central Coordinator"),
+        ("coordinator", coord_p, "Central Coordinator"),
     ]
     for org_id, port in ORG_PORTS.items():
         det_label = DETECTOR_LABELS[resolved[org_id]]
@@ -106,7 +110,11 @@ def _shutdown_all(procs: dict[str, subprocess.Popen[Any]]) -> None:
 
 def main() -> int:
     env = _build_child_env()
-    node_specs = build_node_specs()
+    coord_port = int(os.environ.get("PORT", str(COORDINATOR_PORT)))
+    coord_host = os.environ.get(
+        "COORDINATOR_HOST", "0.0.0.0" if "PORT" in os.environ else "127.0.0.1"
+    )
+    node_specs = build_node_specs(coordinator_port=coord_port)
     procs: dict[str, subprocess.Popen[Any]] = {}
 
     def _handle_signal(_signum: int, _frame: Any) -> None:
@@ -119,6 +127,7 @@ def main() -> int:
     print("[run_network] Starting SentinelFL 6-node HTTP network...", flush=True)
     try:
         for role, port, _label in node_specs:
+            host = coord_host if role == "coordinator" else "127.0.0.1"
             cmd = [
                 sys.executable,
                 "-m",
@@ -126,13 +135,15 @@ def main() -> int:
                 "--role",
                 role,
                 "--host",
-                "127.0.0.1",
+                host,
                 "--port",
                 str(port),
+                "--coordinator-url",
+                f"http://127.0.0.1:{coord_port}",
             ]
             procs[role] = subprocess.Popen(cmd, cwd=str(REPO_ROOT), env=env)
 
-        if not _wait_for_ready(procs, node_specs=node_specs, timeout_s=60.0):
+        if not _wait_for_ready(procs, node_specs=node_specs, timeout_s=120.0):
             print("[run_network] Failed to start all 6 nodes within timeout.", flush=True)
             _shutdown_all(procs)
             return 1
