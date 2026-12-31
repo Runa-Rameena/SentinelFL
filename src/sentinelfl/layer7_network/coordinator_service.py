@@ -595,4 +595,29 @@ def create_coordinator_app(
                 rows.append(parsed)
         return JSONResponse(content=_sanitize_json({"rows": rows}))
 
+    @app.get("/api/ablations")
+    async def get_ablations() -> JSONResponse:
+        ablation_path = BENCHMARK_CSV_PATH.parent / "ablation_comparison.csv"
+        if not ablation_path.exists():
+            raise HTTPException(
+                status_code=404,
+                detail=f"Ablation CSV not found: {ablation_path}",
+            )
+        rows: list[dict[str, Any]] = []
+        with ablation_path.open("r", encoding="utf-8", newline="") as f:
+            reader = csv.DictReader(f)
+            for raw_row in reader:
+                parsed: dict[str, Any] = {}
+                for col, val in raw_row.items():
+                    s = (val or "").strip()
+                    if s.lower() == "inf":
+                        parsed[col] = "inf"
+                    else:
+                        try:
+                            parsed[col] = float(s) if "." in s or "e" in s.lower() else int(s)
+                        except ValueError:
+                            parsed[col] = s
+                rows.append(parsed)
+        return JSONResponse(content=_sanitize_json({"rows": rows}))
+
     return app
